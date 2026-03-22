@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KILOVATIO SOCIAL LAB | Transición Energética</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="img/favicon-verde.jfif">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#"> 
+                <i class="fas fa-lightbulb text-success me-2"></i>KILOVATIO SOCIAL LAB
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#datos">Datos Globales</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#calculadora">Tu Impacto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#Grafica">Grafica</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header id="inicio" class="text-white py-5 d-flex align-items-center" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('img/energia-para-todos.jpg') no-repeat center center/cover; min-height: 80vh;">
+        <div class="container text-center my-5">
+            <h1 class="display-3 fw-bold animate-on-load">ENERGÍA LIMPIA PARA TODOS</h1>
+            <p class="lead fs-4 animate-on-load delay-1">Análisis y visualización de la transición energética global desde 1965.</p>
+            <a href="#datos" class="btn btn-success btn-lg px-5 shadow-lg fw-bold animate-on-load delay-2">Empezar Exploración</a>
+        </div>
+    </header>
+
+    <section id="descubre" class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Descubre la Energía del Futuro</h2>
+            <p class="text-muted">Conceptos clave para entender la transición energética justa.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm custom-card">
+                    <div class="card-body text-center">
+                        <div class="icon-box mb-3">
+                            <i class="fas fa-sun fa-3x text-warning"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Energía Solar</h5>
+                        <p class="card-text">La fuente más democrática. Permite que hogares y comunidades generen su propia electricidad reduciendo la dependencia de grandes redes.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm custom-card">
+                    <div class="card-body text-center">
+                        <div class="icon-box mb-3">
+                            <i class="fas fa-users fa-3x text-primary"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Comunidades</h5>
+                        <p class="card-text">Modelos donde los vecinos producen, consumen y comparten energía localmente, fomentando la justicia social y económica.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm custom-card">
+                    <div class="card-body text-center">
+                        <div class="icon-box mb-3">
+                            <i class="fas fa-tint fa-3x text-info"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Hidrógeno Verde</h5>
+                        <p class="card-text">El combustible del futuro. Producido a partir de fuentes renovables, es clave para descarbonizar la industria y el transporte pesado.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="datos" class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Explora Datos Globales</h2>
+            <p class="text-muted">Consulta la participación de energías renovables por país y año (1965-2022).</p>
+        </div>
+
+        <div class="row mb-4 justify-content-center">
+            <div class="col-md-6">
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-white border-end-0">
+                        <i class="fas fa-search text-muted"></i>
+                    </span>
+                    <input type="text" id="buscarPais" class="form-control border-start-0" placeholder="Buscar país (ej. Colombia, Spain...)">
+                </div>
+            </div>
+        </div>
+
+        <div id="resumenEstadistico" class="mb-5">
+            </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>País/Entidad</th>
+                        <th>Código</th>
+                        <th>Año</th>
+                        <th>Renovables (%)</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaDatos">
+                    <tr>
+                        <td colspan="4" class="text-center py-4 text-muted" id="mensajeEstadoTabla">
+                            <i class="fas fa-spinner fa-spin me-2"></i> Cargando datos del laboratorio...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section id="Grafica" class="py-5 bg-white border-bottom">
+    <div class="container">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h5 class="card-title fw-bold mb-4 text-success text-center">
+                    <i class="fas fa-chart-line me-2"></i>Tendencia Histórica de Transición
+                </h5>
+                <canvas id="graficaEvolucion" style="width: 100%; max-height: 400px;"></canvas>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="calculadora" class="py-5 bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Tu Impacto Personal</h2>
+            <p class="text-muted">Calcula cuánta de la energía que consumes en tu hogar proviene de fuentes limpias según tu país.</p>
+        </div>
+
+        <div class="row align-items-center">
+            <div class="col-lg-5 mb-4 mb-lg-0">
+                <div class="card p-4 shadow border-0">
+                    <form id="formCalculadora">
+                        <div class="mb-3">
+                            <label for="selectPais" class="form-label fw-bold">1. Selecciona tu País</label>
+                            <select class="form-select" id="selectPais" required>
+                                <option value="" selected disabled>Cargando países...</option>
+                                </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="consumoKwh" class="form-label fw-bold">2. Consumo mensual (kWh)</label>
+                            <input type="number" class="form-control" id="consumoKwh" placeholder="Ej: 150" required>
+                            <div class="form-text">Puedes encontrar este dato en tu factura de energía local.</div>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100 py-2 fw-bold">Calcular mi Huella</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-7 text-center">
+                <div id="resultadoCalculo" class="p-4 rounded-3 bg-light border d-none">
+                    <h3 class="h5 mb-4">Resultado para <span id="nombrePais">...</span></h3>
+                    <div class="row">
+                        <div class="col-6">
+                            <h4 class="display-5 fw-bold text-success"><span id="valorLimpio">0</span>%</h4>
+                            <p class="small text-muted">Energía Limpia</p>
+                        </div>
+                        <div class="col-6 border-start">
+                            <h4 class="display-5 fw-bold text-secondary"><span id="kwhLimpio">0</span></h4>
+                            <p class="small text-muted">kWh Verdes/mes</p>
+                        </div>
+                    </div>
+                    <div class="progress mt-4" style="height: 30px;">
+                        <div id="barraProgreso" class="progress-bar progress-bar-striped progress-bar-animated bg-success" role="progressbar" style="width: 0%"></div>
+                    </div>
+                </div>
+                
+                <div id="mensajeEspera" class="p-5 text-muted">
+                    <i class="fas fa-bolt fa-4x mb-3 opacity-25"></i>
+                    <p>Ingresa tus datos para ver el impacto de la transición en tu hogar.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="consejos" class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-success">¿Cómo mejorar tu impacto?</h2>
+            <p class="text-muted">Pequeños cambios en casa que impulsan la transición energética global.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm p-3 text-center hover-transform">
+                    <div class="card-body">
+                        <i class="fas fa-lightbulb fa-3x text-warning mb-3"></i>
+                        <h5 class="fw-bold">Pásate a LED</h5>
+                        <p class="card-text text-muted">Las bombillas LED consumen hasta un 80% menos energía que las tradicionales y duran mucho más. ¡Es el cambio más fácil!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm p-3 text-center hover-transform">
+                    <div class="card-body">
+                        <i class="fas fa-plug fa-3x text-primary mb-3"></i>
+                        <h5 class="fw-bold">Vampiros Energéticos</h5>
+                        <p class="card-text text-muted">Desconecta cargadores y electrodomésticos que no uses. El "consumo fantasma" puede sumar hasta un 10% de tu factura.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm p-3 text-center hover-transform">
+                    <div class="card-body">
+                        <i class="fas fa-hand-holding-heart fa-3x text-danger mb-3"></i>
+                        <h5 class="fw-bold">Consumo Justo</h5>
+                        <p class="card-text text-muted">Ahorrar energía no solo ayuda al planeta, también reduce la presión sobre la red eléctrica, permitiendo un acceso más estable para todos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="bg-dark text-white pt-5 pb-4">
+    <div class="container text-center text-md-start">
+        <div class="row text-center text-md-start">
+
+            <div class="col-md-4 col-lg-4 col-xl-4 mx-auto mt-3">
+                <h5 class="text-uppercase mb-4 fw-bold text-success">KILOVATIO SOCIAL LAB</h5>
+                <p>Una plataforma dedicada a democratizar el acceso a datos sobre la transición energética y promover la justicia social a través de la energía limpia.</p>
+            </div>
+
+            <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+                <h5 class="text-uppercase mb-4 fw-bold text-success">Niveles</h5>
+                <p><a href="#descubre" class="text-white text-decoration-none">Educación</a></p>
+                <p><a href="#datos" class="text-white text-decoration-none">Explora Datos</a></p>
+                <p><a href="#calculadora" class="text-white text-decoration-none">Calculadora</a></p>
+            </div>
+
+            <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
+                <h5 class="text-uppercase mb-4 fw-bold text-success">Fuentes</h5>
+                <p><i class="fas fa-database me-2"></i> Kaggle Dataset</p>
+                <p><i class="fas fa-university me-2"></i> Talento Tech 2026</p>
+                <p><i class="fas fa-map-marker-alt me-2"></i> Medellín, Colombia</p>
+            </div>
+
+        </div>
+
+        <hr class="mb-4">
+
+        <div class="row align-items-center">
+            <div class="col-md-7 col-lg-8">
+                <p>© 2026 Todos los derechos reservados por:
+                    <a href="#" class="text-decoration-none">
+                        <strong class="text-success">Manuela Quintero y Stiven Restrepo / KILOVATIO SOCIAL LAB</strong>
+                    </a>
+                </p>
+            </div>
+            <div class="col-md-5 col-lg-5">
+    <div class="text-center text-md-end">
+        <div class="d-inline-block me-4">
+            <p class="small mb-1 text-success fw-bold">Manuela Quintero</p>
+            <ul class="list-unstyled list-inline mb-0">
+                <li class="list-inline-item">
+                    <a href="https://github.com/mamu327" target="_blank" class="text-white" style="font-size: 20px;">
+                        <i class="fab fa-github"></i>
+                    </a>
+                </li>
+                <li class="list-inline-item">
+                    <a href="https://www.linkedin.com/in/manuela-quintero327/" target="_blank" class="text-white" style="font-size: 20px;">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="d-inline-block">
+            <p class="small mb-1 text-success fw-bold">Stiven Restrepo</p>
+            <ul class="list-unstyled list-inline mb-0">
+                <li class="list-inline-item">
+                    <a href="https://github.com/stiven1631" target="_blank" class="text-white" style="font-size: 20px;">
+                        <i class="fab fa-github"></i>
+                    </a>
+                </li>
+                <li class="list-inline-item">
+                    <a href="https://www.linkedin.com/in/stiven1631/" target="_blank" class="text-white" style="font-size: 20px;">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+</footer> 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+
+    <script src="app.js"></script> 
+    </body>
+</html>

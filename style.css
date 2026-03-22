@@ -1,0 +1,157 @@
+/* Estilos para las tarjetas de KILOVATIO SOCIAL LAB */
+.custom-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 15px; /* Bordes redondeados modernos */
+}
+
+.custom-card:hover {
+    transform: translateY(-10px); /* Sube la tarjeta 10 píxeles */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+    cursor: pointer;
+}
+
+.icon-box i {
+    transition: transform 0.3s ease;
+}
+
+.custom-card:hover .icon-box i {
+    transform: scale(1.1); /* Agranda un poco el icono al pasar el mouse */
+}
+
+/* Estilos para la sección de Datos */
+#datos .table thead {
+    background-color: #1e293b; /* Azul petróleo oscuro */
+}
+
+#datos .table {
+    border-radius: 12px;
+    overflow: hidden; /* Para que los bordes redondeados se vean bien */
+}
+
+/* Resaltar los números en verde para dar énfasis a lo "eco" */
+.dato-valor {
+    color: #10b981;
+    font-weight: bold;
+}
+
+/* Estilos para la Calculadora */
+#resultadoCalculo {
+    transition: all 0.5s ease-in-out;
+    border-left: 5px solid #10b981; /* Una línea verde lateral */
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #10b981;
+    box-shadow: 0 0 0 0.25rem rgba(16, 185, 129, 0.25);
+}
+
+.progress-bar {
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+/* Estilos para el Footer */
+footer a:hover {
+    color: #10b981 !important; /* El verde de KILOVATIO SOCIAL LAB */
+    transition: 0.3s;
+}
+
+footer hr {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Para que el menú no tape los títulos al hacer scroll */
+section {
+    scroll-margin-top: 70px; /* Ajusta este valor según la altura de tu menú */
+}
+
+/* Efecto suave de scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* =========================================
+   ESTILOS PARA ANIMACIONES AL CARGAR (Talento Tech)
+   ========================================= */
+
+/* 1. Definimos la animación de "fundido y subida" */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px); /* Empieza 20px más abajo */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0); /* Termina en su posición original */
+    }
+}
+
+/* 2. Clase base para los elementos que se animarán */
+.animate-on-load {
+    opacity: 0; /* Empieza invisible */
+    animation-name: fadeInUp;
+    animation-duration: 1s; /* La animación dura 1 segundo */
+    animation-timing-function: ease-out; /* Movimiento suave al final */
+    animation-fill-mode: forwards; /* Se queda visible al terminar */
+}
+
+/* 3. Retrasos (Delays) para un efecto escalonado */
+.delay-1 {
+    animation-delay: 0.5s; /* El párrafo espera 0.5s */
+}
+
+.delay-2 {
+    animation-delay: 1s; /* El botón espera 1s */
+}
+
+/* Efecto para las tarjetas de consejos */
+.hover-transform {
+    transition: transform 0.3s ease, shadow 0.3s ease;
+}
+
+.hover-transform:hover {
+    transform: translateY(-10px); /* Sube un poquito al poner el mouse */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+
+#consejos .fas {
+    transition: transform 0.5s ease;
+}
+
+.hover-transform:hover .fas {
+    transform: scale(1.1); /* El icono crece un poquito */
+}
+
+/* --- RESPONSIVIDAD PARA MÓVILES --- */
+
+/* 1. Ajuste de títulos en pantallas pequeñas */
+@media (max-width: 768px) {
+    .display-3 {
+        font-size: 2.5rem !important; /* El título del header no será tan gigante */
+    }
+    
+    header {
+        min-height: 60vh !important; /* Un poco más corto en móviles */
+    }
+}
+
+/* 2. Hacer que la tabla sea realmente desplazable en móvil */
+.table-responsive {
+    border: 0;
+    margin-bottom: 0;
+}
+
+/* 3. Ajuste de la Gráfica */
+#graficaEvolucion {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 300px; /* Evita que la gráfica ocupe toda la pantalla del cel */
+}
+
+/* 4. Espaciado en el Footer */
+@media (max-width: 576px) {
+    .text-md-end {
+        text-align: center !important; /* Centra los perfiles de Manuela y Stiven en móviles */
+        margin-top: 20px;
+    }
+}
